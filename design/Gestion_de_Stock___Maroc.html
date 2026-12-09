@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="fr" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion de Stock — Maroc (/admin/inventory)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="177a21bc1be152a5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B873F',
+        'on-success': '#FFFFFF',
+        'warning': '#9B4B00',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0059B5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0071E3',
+        'light-on-primary-container': '#FCFBFF',
+        'light-secondary': '#465E8B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B4CCFF',
+        'light-on-secondary-container': '#3E5682',
+        'light-tertiary': '#9B3F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C25100',
+        'light-on-tertiary-container': '#FFFAF9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C23',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8D9E3',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FD',
+        'light-surface-container': '#ECEDF7',
+        'light-surface-container-high': '#E6E8F2',
+        'light-surface-container-highest': '#E0E2EC',
+        'light-on-surface': '#181C23',
+        'light-surface-variant': '#DDE2F2',
+        'light-on-surface-variant': '#414753',
+        'light-outline': '#717785',
+        'light-outline-variant': '#C1C6D6',
+        'light-inverse-surface': '#2D3038',
+        'light-inverse-on-surface': '#EFF0FA',
+        'light-inverse-primary': '#ABC7FF',
+        'dark-primary': '#ABC7FF',
+        'dark-on-primary': '#002F66',
+        'dark-primary-container': '#0071E3',
+        'dark-on-primary-container': '#FCFBFF',
+        'dark-secondary': '#AEC7F9',
+        'dark-on-secondary': '#14305A',
+        'dark-secondary-container': '#2E4772',
+        'dark-on-secondary-container': '#9DB5E7',
+        'dark-tertiary': '#FFB693',
+        'dark-on-tertiary': '#562000',
+        'dark-tertiary-container': '#C25100',
+        'dark-on-tertiary-container': '#FFFAF9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#10131A',
+        'dark-on-background': '#E0E2EC',
+        'dark-surface': '#10131A',
+        'dark-surface-dim': '#10131A',
+        'dark-surface-bright': '#363941',
+        'dark-surface-container-lowest': '#0B0E15',
+        'dark-surface-container-low': '#181C23',
+        'dark-surface-container': '#1C2027',
+        'dark-surface-container-high': '#272A31',
+        'dark-surface-container-highest': '#32353C',
+        'dark-on-surface': '#E0E2EC',
+        'dark-surface-variant': '#414753',
+        'dark-on-surface-variant': '#C1C6D6',
+        'dark-outline': '#8B919F',
+        'dark-outline-variant': '#414753',
+        'dark-inverse-surface': '#E0E2EC',
+        'dark-inverse-on-surface': '#2D3038',
+        'dark-inverse-primary': '#005CBB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 1, 0.5, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Liquid Glass Admin Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-light-surface/80 border-b border-light-outline-variant/50">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">inventory_2</span>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">Apple Store Maroc • Admin Stock</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">/admin/inventory • Accès Responsable</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success">
+          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">sync</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Temps réel actif</span>
+        </span>
+        <button id="lang-toggle" type="button" class="min-h-[44px] px-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant/60 font-label text-label-sm text-light-on-surface">
+          FR / العربية
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Top KPI Strip -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md" aria-label="Indicateurs de stock">
+      <div class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant/50 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Unités disponibles (Maroc)</span>
+        <span class="font-mono text-headline-lg text-light-on-surface tabular-nums">142</span>
+      </div>
+      <div class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant/50 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Alertes stock faible</span>
+        <span class="font-mono text-headline-lg text-warning tabular-nums">3</span>
+      </div>
+      <div class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant/50 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Réservés pour retrait</span>
+        <span class="font-mono text-headline-lg text-light-primary tabular-nums">11</span>
+      </div>
+      <div class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant/50 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Valeur du stock</span>
+        <span class="font-mono text-headline-md text-light-on-surface tabular-nums">2 486 500 MAD</span>
+      </div>
+    </section>
+
+    <!-- Search & Location Filter -->
+    <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+      <div class="w-full max-w-md">
+        <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Rechercher par SKU ou modèle</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute start-gutter-md text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input id="sku-search" type="search" placeholder="APL-16P, MacBook, Watch..." class="w-full min-h-[44px] ps-11 pe-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Boutiques :</span>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Toutes</span>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant/50">Casablanca</span>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant/50">Rabat</span>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant/50">Marrakech</span>
+      </div>
+    </section>
+
+    <!-- Inventory Data Table -->
+    <section class="w-full overflow-x-auto" aria-label="Tableau des stocks par boutique">
+      <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 overflow-hidden">
+        <table class="w-full text-start border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant/60">
+            <tr>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-start"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">SKU</span></th>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-start"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Modèle &amp; Couleur</span></th>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-start"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Stockage</span></th>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-start"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Casablanca</span></th>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-start"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Rabat</span></th>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-start"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Marrakech</span></th>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-start"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Heatmap</span></th>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-start"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Actions rapides</span></th>
+            </tr>
+          </thead>
+          <tbody id="inventory-rows" class="divide-y divide-light-outline-variant/40">
+            <tr class="inv-row hover:bg-light-surface-container-low/50">
+              <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-light-on-surface tabular-nums">APL-16P-256-TI</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="font-body text-body-md text-light-on-surface">iPhone 16 Pro • Titane naturel</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-light-on-surface-variant">256 Go</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="casa-qty font-mono text-mono-md text-light-on-surface tabular-nums">14</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-md text-light-on-surface tabular-nums">6</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-md text-light-on-surface tabular-nums">2</span></td>
+              <td class="px-gutter-md py-gutter-md">
+                <div class="w-24 h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+                  <div class="h-full w-4/5 bg-success rounded-full"></div>
+                </div>
+              </td>
+              <td class="px-gutter-md py-gutter-md">
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" class="adj-btn min-h-[44px] px-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm" data-delta="-1">-1</button>
+                  <button type="button" class="adj-btn min-h-[44px] px-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm" data-delta="1">+1</button>
+                  <button type="button" class="reserve-btn min-h-[44px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Réserver</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="inv-row hover:bg-light-surface-container-low/50">
+              <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-light-on-surface tabular-nums">APL-MBP14-M4P-SB</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="font-body text-body-md text-light-on-surface">MacBook Pro 14&#34; M4 Pro • Noir sidéral</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-light-on-surface-variant">1 To</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="casa-qty font-mono text-mono-md text-warning tabular-nums">2</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-md text-light-on-surface tabular-nums">1</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-md text-light-error tabular-nums">0</span></td>
+              <td class="px-gutter-md py-gutter-md">
+                <div class="w-24 h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+                  <div class="h-full w-1/4 bg-warning rounded-full"></div>
+                </div>
+              </td>
+              <td class="px-gutter-md py-gutter-md">
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" class="adj-btn min-h-[44px] px-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm" data-delta="-1">-1</button>
+                  <button type="button" class="adj-btn min-h-[44px] px-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm" data-delta="1">+1</button>
+                  <button type="button" class="reserve-btn min-h-[44px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Réserver</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="inv-row hover:bg-light-surface-container-low/50">
+              <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-light-on-surface tabular-nums">APL-AWU2-49-TI</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="font-body text-body-md text-light-on-surface">Apple Watch Ultra 2 • Titane 49 mm</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-light-on-surface-variant">64 Go</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="casa-qty font-mono text-mono-md text-light-on-surface tabular-nums">9</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-md text-light-on-surface tabular-nums">7</span></td>
+              <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-md text-light-on-surface tabular-nums">4</span></td>
+              <td class="px-gutter-md py-gutter-md">
+                <div class="w-24 h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+                  <div class="h-full w-3/4 bg-success rounded-full"></div>
+                </div>
+              </td>
+              <td class="px-gutter-md py-gutter-md">
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" class="adj-btn min-h-[44px] px-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm" data-delta="-1">-1</button>
+                  <button type="button" class="adj-btn min-h-[44px] px-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm" data-delta="1">+1</button>
+                  <button type="button" class="reserve-btn min-h-[44px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Réserver</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const search = document.getElementById('sku-search');
+      if (search) {
+        search.addEventListener('input', (e) => {
+          const q = e.target.value.toLowerCase();
+          document.querySelectorAll('.inv-row').forEach((row) => {
+            row.classList.toggle('hidden', !row.textContent.toLowerCase().includes(q));
+          });
+        });
+      }
+      document.querySelectorAll('.adj-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('tr');
+          const qtyEl = row && row.querySelector('.casa-qty');
+          if (!qtyEl) return;
+          const next = Math.max(0, Number(qtyEl.textContent) + Number(btn.getAttribute('data-delta')));
+          qtyEl.textContent = String(next);
+        });
+      });
+      document.querySelectorAll('.reserve-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.textContent = 'Réservé ✓';
+          btn.classList.remove('bg-light-primary');
+          btn.classList.add('bg-success');
+        });
+      });
+      const langToggle = document.getElementById('lang-toggle');
+      if (langToggle) {
+        langToggle.addEventListener('click', () => {
+          const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+          document.documentElement.setAttribute('dir', isRtl ? 'ltr' : 'rtl');
+          document.documentElement.setAttribute('lang', isRtl ? 'fr' : 'ar');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

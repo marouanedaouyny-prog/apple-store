@@ -1,0 +1,242 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Luxury Black & Gold Palette */
+  --color-success: #16A34A;
+  --color-on-success: #FFFFFF;
+  --color-warning: #D4AF37;
+  --color-on-warning: #090A0D;
+
+  /* Gold Spectrum Tokens */
+  --color-gold: #D4AF37;
+  --color-gold-bright: #F0D06B;
+  --color-gold-deep: #9A7B1C;
+  --color-majorelle: #D4AF37;
+  --color-saffron: #E5C158;
+  --color-zellige: #16A34A;
+
+  /* Light Mode (Warm Ivory & Obsidian Ink with Gold Accents) */
+  --color-light-primary: #111217;
+  --color-light-on-primary: #F3D98B;
+  --color-light-primary-container: #232630;
+  --color-light-on-primary-container: #FCE8A6;
+  --color-light-secondary: #5A5140;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #EDE5D4;
+  --color-light-on-secondary-container: #2C261C;
+  --color-light-tertiary: #9A7612;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #FEF3C7;
+  --color-light-on-tertiary-container: #634904;
+  --color-light-error: #B91C1C;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FEE2E2;
+  --color-light-on-error-container: #7F1D1D;
+  --color-light-background: #FAF8F3;
+  --color-light-on-background: #111216;
+  --color-light-surface: #FAF8F3;
+  --color-light-surface-dim: #EAE3D3;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F3EFE4;
+  --color-light-surface-container: #ECE6D7;
+  --color-light-surface-container-high: #E4DCC9;
+  --color-light-surface-container-highest: #DBD1BA;
+  --color-light-on-surface: #111216;
+  --color-light-surface-variant: #E7DFCE;
+  --color-light-on-surface-variant: #524D43;
+  --color-light-outline: #8D8168;
+  --color-light-outline-variant: #D8CEB8;
+  --color-light-inverse-surface: #0B0C10;
+  --color-light-inverse-on-surface: #F7F3E8;
+  --color-light-inverse-primary: #D4AF37;
+
+  /* Dark Mode (Primary Obsidian Black & 24K Brushed Gold) */
+  --color-dark-primary: #D4AF37;
+  --color-dark-on-primary: #090A0D;
+  --color-dark-primary-container: #E6C65C;
+  --color-dark-surface: #06070A;
+  --color-dark-surface-container-lowest: #0A0B0F;
+  --color-dark-surface-container-low: #0E1016;
+  --color-dark-surface-container: #141720;
+  --color-dark-surface-container-high: #1D212E;
+  --color-dark-on-surface: #F7F3E8;
+  --color-dark-on-surface-variant: #B8B1A0;
+  --color-dark-outline-variant: #2D2A22;
+
+  /* Strict 8pt Apple HIG Radius & Spacing */
+  --radius-sm: 8px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 56px;
+  --spacing-section-lg: 80px;
+  --spacing-page-margin: 24px;
+
+  /* Typographic Stack */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Noto Sans Arabic", sans-serif;
+  --font-headline: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Noto Sans Arabic", sans-serif;
+  --font-title: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Noto Sans Arabic", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Plus Jakarta Sans", "Noto Sans Arabic", sans-serif;
+  --font-label: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Plus Jakarta Sans", "Noto Sans Arabic", sans-serif;
+  --font-editorial: "Cormorant Garamond", Georgia, "Noto Sans Arabic", serif;
+  --font-mono: "SF Mono", "Spline Sans Mono", ui-monospace, monospace;
+
+  --ease-state-change: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-surface-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-surface-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.viewer-stage {
+  perspective: 1400px;
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer-model {
+    transition-duration: 0ms !important;
+  }
+}
+
+.text-display-lg {
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  font-weight: 700;
+}
+
+.text-display-md {
+  font-size: clamp(1.75rem, 3vw, 2.625rem);
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  font-weight: 600;
+}
+
+.text-headline-lg {
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.text-headline-md {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+}
+
+.text-title-lg {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.15px;
+  font-weight: 600;
+}
+
+.text-title-md {
+  font-size: 17px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-body-lg {
+  font-size: 17px;
+  line-height: 27px;
+  font-weight: 400;
+}
+
+.text-body-md {
+  font-size: 15px;
+  line-height: 23px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 500;
+}
+
+.text-mono-md {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.text-mono-sm {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* Liquid Glass Apple HIG Material tuned for Obsidian Black & Gold */
+.liquid-glass {
+  background: rgba(250, 248, 243, 0.8);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+.dark .liquid-glass {
+  background: rgba(6, 7, 10, 0.82);
+}
+
+@keyframes hig-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0.12) 25%,
+    rgba(212, 175, 55, 0.3) 50%,
+    rgba(212, 175, 55, 0.12) 75%
+  );
+  background-size: 200% 100%;
+  animation: hig-shimmer 1.6s infinite linear;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Apple Store Maroc",
+  "description": "Apple Premium Reseller Maroc — Showroom interactif 3D, gestion de stock temps réel (Casablanca, Rabat, Marrakech) et paiement MAD / CMI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
